@@ -110,13 +110,13 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px
   </div>
   <p class="price-line">מבוגר 35$ · ילד (עד גיל 12) 25$</p>
   <p class="open-line">ניתן להירשם עד יום שישי בשעה 10:00 בבוקר</p>
-  <p class="already-note">כבר נרשמתם לסעודה באתר בית חב״ד ורשה? אין צורך לשלם שוב. סמנו את התיבה בטופס, ותקבלו מיד מייל עם האישור וכתובת המקום.</p>
+  <p class="already-note">כבר נרשמתם לסעודה באתר בית חב״ד ורשה? אין צורך לשלם שוב. סמנו את התיבה בטופס, ותקבלו הודעת וואטסאפ עם האישור וכתובת המקום.</p>
 
   <div class="closed-panel" id="closedPanel" role="status">ההרשמה נסגרה. שבת שלום!</div>
 
   <section class="reg-card" id="regCard" aria-labelledby="regTitle">
     <h2 id="regTitle">טופס הרשמה</h2>
-    <p class="sub">ממלאים כאן, באתר — ובסיום תקבלו מייל עם פרטי התשלום וכתובת המקום.</p>
+    <p class="sub">ממלאים כאן, באתר — ובסיום תקבלו הודעת וואטסאפ עם פרטי התשלום וכתובת המקום.</p>
 
     <form id="regForm" novalidate>
       <div class="field">
@@ -162,7 +162,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px
 
       <div class="field">
         <label for="email">כתובת מייל</label>
-        <span class="help">למייל זה יישלחו פרטי התשלום והכתובת</span>
+        <span class="help">כתובת מייל ליצירת קשר</span>
         <input type="email" id="email" name="email" autocomplete="email" dir="ltr" style="text-align:left" required>
         <p class="err-msg" id="errEmail">נא למלא כתובת מייל תקינה.</p>
       </div>
@@ -176,7 +176,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px
 
       <div class="check-field">
         <label for="alreadyRegistered"><input type="checkbox" id="alreadyRegistered" name="alreadyRegistered"> כבר נרשמתי לסעודה באתר בית חב״ד ורשה</label>
-        <span class="help">אין צורך בתשלום נוסף. תקבלו מייל עם האישור והכתובת.</span>
+        <span class="help">אין צורך בתשלום נוסף. תקבלו הודעת וואטסאפ עם האישור והכתובת.</span>
       </div>
 
       <div class="submit-error" id="submitError" role="alert">ההרשמה לא נשלחה. נסו שוב, או כתבו בוואטסאפ ‎+48 663 663 837‎.</div>
@@ -188,7 +188,7 @@ footer a{display:inline-flex;align-items:center;min-height:48px;padding:8px 14px
   <section class="success-panel" id="successPanel" aria-live="polite">
     <h2>תודה! ההרשמה התקבלה.</h2>
     <p id="successSummary"></p>
-    <p id="successEmailLine">מייל עם פרטי התשלום וכתובת המקום יישלח לכתובת המייל שציינתם. אם המייל לא הגיע תוך שעה, בדקו בתיקיית הספאם. לשאלות: וואטסאפ ‎+48 663 663 837‎.</p>
+    <p id="successEmailLine">הודעת וואטסאפ עם פרטי התשלום וכתובת המקום תישלח למספר הוואטסאפ שציינתם. לשאלות: וואטסאפ ‎+48 663 663 837‎.</p>
     <p class="shalom-line">מחכים לכם. שבת שלום!</p>
   </section>
 
@@ -321,10 +321,10 @@ $("regForm").addEventListener("submit", function(ev){
     var adultsPart = adults === 1 ? "מבוגר אחד" : adults + " מבוגרים";
     if (payload.alreadyRegistered) {
       $("successSummary").textContent = payload.first + ", נרשמתם לסעודת ליל שבת פרשת וישב: " + adultsPart + kidsPart + ". כיוון שכבר נרשמתם באתר בית חב״ד ורשה, אין צורך בתשלום נוסף.";
-      $("successEmailLine").textContent = "מייל עם האישור וכתובת המקום יישלח לכתובת המייל שציינתם. אם המייל לא הגיע תוך שעה, בדקו בתיקיית הספאם. לשאלות: וואטסאפ ‎+48 663 663 837‎.";
+      $("successEmailLine").textContent = "הודעת וואטסאפ עם האישור וכתובת המקום תישלח למספר הוואטסאפ שציינתם. לשאלות: וואטסאפ ‎+48 663 663 837‎.";
     } else {
       $("successSummary").textContent = payload.first + ", נרשמתם לסעודת ליל שבת פרשת וישב: " + adultsPart + kidsPart + ", סך הכול " + total + "$.";
-      $("successEmailLine").textContent = "מייל עם פרטי התשלום וכתובת המקום יישלח לכתובת המייל שציינתם. אם המייל לא הגיע תוך שעה, בדקו בתיקיית הספאם. לשאלות: וואטסאפ ‎+48 663 663 837‎.";
+      $("successEmailLine").textContent = "הודעת וואטסאפ עם פרטי התשלום וכתובת המקום תישלח למספר הוואטסאפ שציינתם. לשאלות: וואטסאפ ‎+48 663 663 837‎.";
     }
     $("regCard").style.display = "none";
     $("successPanel").classList.add("show");
